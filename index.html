@@ -1,0 +1,508 @@
+
+<!-- Dashboard de Ventas de Banquetes - Todo en un solo archivo HTML -->
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<title>Dashboard Ventas de Banquetes</title>
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #f4e4c1 0%, #ffffff 40%, #dbeaf5 100%);
+      color: #1d3b53;
+    }
+    header {
+      background: #2b6c9c;
+      color: #f4e4c1;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .container {
+      padding: 20px 30px 40px 30px;
+    }
+    h1, h2, h3 {
+      margin-top: 0;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 20px;
+      padding: 15px;
+      background: rgba(244, 228, 193, 0.9);
+      border-radius: 10px;
+      border: 1px solid #d0c0a0;
+    }
+    .filters label {
+      font-weight: bold;
+      margin-right: 5px;
+      color: #2b6c9c;
+    }
+    select {
+      padding: 6px 10px;
+      border-radius: 5px;
+      border: 1px solid #2b6c9c;
+      background: #ffffff;
+      color: #1d3b53;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-gap: 20px;
+    }
+    .card {
+      background: rgba(255,255,255,0.9);
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      border-top: 4px solid #2b6c9c;
+    }
+    .card h3 {
+      margin-top: 0;
+      color: #2b6c9c;
+    }
+    canvas {
+      width: 100% !important;
+      height: 320px !important;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #e0d0b5;
+      text-align: right;
+    }
+    th {
+      background: #2b6c9c;
+      color: #f4e4c1;
+      position: sticky;
+      top: 0;
+    }
+    td:first-child, th:first-child {
+      text-align: left;
+    }
+    tbody tr:nth-child(even) {
+      background: #f9f4ea;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #2b6c9c;
+      color: #f4e4c1;
+      font-size: 10px;
+      margin-left: 4px;
+    }
+  
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f3f4f6;
+}
+.header-main {
+  background: linear-gradient(135deg, #111827, #1f2937);
+  color: #f9fafb;
+  padding: 24px 32px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.header-main h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0.03em;
+}
+.header-main p {
+  margin: 6px 0 0 0;
+  color: #d1d5db;
+  font-size: 14px;
+}
+.main-wrapper {
+  max-width: 1200px;
+  margin: 24px auto 40px auto;
+  padding: 0 16px;
+}
+.card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 8px 20px rgba(15,23,42,0.06);
+  border: 1px solid #e5e7eb;
+}
+.card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.filter-control {
+  flex: 1 1 220px;
+}
+.filter-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 13px;
+  background: #f9fafb;
+}
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 18px;
+  align-items: flex-start;
+}
+@media (max-width: 900px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 12px;
+}
+.summary-item {
+  background: #f9fafb;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.summary-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6b7280;
+}
+.summary-value {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+}
+.summary-sub {
+  font-size: 12px;
+  color: #6b7280;
+}
+.table-card {
+  margin-top: 22px;
+}
+.table-card table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.table-card thead {
+  background: #111827;
+  color: #f9fafb;
+}
+.table-card th, .table-card td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.table-card tbody tr:nth-child(even) {
+  background: #f9fafb;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: #eef2ff;
+  color: #3730a3;
+}
+
+
+body {
+  background: #fdf7ec;
+}
+.header-main {
+  background: linear-gradient(135deg, #0e7490, #38bdf8);
+}
+.header-main h1 {
+  color: #ecfeff;
+}
+.header-main p {
+  color: #e0f2fe;
+}
+.card {
+  background: #ffffff;
+  border: 1px solid #e5decf;
+  box-shadow: 0 10px 22px rgba(148, 163, 184, 0.28);
+}
+.summary-item {
+  background: #fef3c7;
+}
+.summary-value {
+  color: #0f172a;
+}
+select {
+  background: #fef9c3;
+  border-color: #fbbf24;
+}
+.table-card thead {
+  background: #0e7490;
+  color: #ecfeff;
+}
+.table-card tbody tr:nth-child(even) {
+  background: #fef9c3;
+}
+.badge {
+  background: #e0f2fe;
+  color: #0e7490;
+}
+
+
+.extra-visuals {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+.extra-summary {
+  grid-column: 1 / -1;
+}
+.extra-summary ul {
+  list-style: none;
+  padding-left: 0;
+}
+.extra-summary li {
+  margin-bottom: 4px;
+}
+.extra-chart {
+  max-height: 480px;
+}
+
+
+.dashboard-container {
+  gap: 24px;
+}
+.card {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+}
+.filters,
+.kpi-grid,
+.charts-grid,
+.extra-visuals {
+  gap: 24px;
+}
+.header-main {
+  margin-bottom: 28px;
+}
+.extra-visuals {
+  padding-top: 10px;
+}
+</style>
+</head>
+<body><div class="header-main"><h1>Dashboard de Ventas de Banquetes</h1></div><div class="main-wrapper">
+<header>
+</header>
+<div class="container">
+<div class="filters">
+<div>
+<label for="categoriaSelect">Categoría:</label>
+<select id="categoriaSelect"></select>
+</div>
+<div>
+<label for="productoSelect">Producto:</label>
+<select id="productoSelect"></select>
+</div>
+</div>
+<div class="grid">
+<div class="card">
+<h3>Evolución mensual de ventas</h3>
+<canvas id="chartProducto"></canvas>
+</div>
+<div class="card">
+<h3>Resumen anual</h3>
+<div id="resumenBox"></div>
+</div>
+</div>
+<div class="card" style="margin-top:20px;">
+<h3>Tabla de datos filtrados</h3>
+<div style="max-height:320px; overflow:auto;">
+<div class="card table-card"><table id="tablaDatos">
+<thead></thead>
+<tbody></tbody>
+</table></div>
+</div>
+</div>
+</div>
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ventasData = [{"Producto": "Elegancia Suprema", "Enero": 46, "Febrero": 197, "Marzo": 24, "Abril": 109, "Mayo": 87, "Junio": 290, "Julio": 15, "Agosto": 163, "Septiembre": 204, "Octubre": 192, "Noviembre": 124, "Diciembre": 192, "Total_Anual": 1643, "Categoria": "Alta Gama"}, {"Producto": "Fiesta Dorada", "Enero": 131, "Febrero": 53, "Marzo": 110, "Abril": 243, "Mayo": 39, "Junio": 179, "Julio": 166, "Agosto": 33, "Septiembre": 213, "Octubre": 211, "Noviembre": 288, "Diciembre": 113, "Total_Anual": 1779, "Categoria": "Social"}, {"Producto": "Momentos de Encanto", "Enero": 77, "Febrero": 146, "Marzo": 37, "Abril": 196, "Mayo": 162, "Junio": 134, "Julio": 296, "Agosto": 59, "Septiembre": 71, "Octubre": 287, "Noviembre": 136, "Diciembre": 59, "Total_Anual": 1660, "Categoria": "Social"}, {"Producto": "Celebraci\u00f3n Deluxe", "Enero": 142, "Febrero": 244, "Marzo": 157, "Abril": 21, "Mayo": 210, "Junio": 244, "Julio": 214, "Agosto": 266, "Septiembre": 117, "Octubre": 257, "Noviembre": 143, "Diciembre": 39, "Total_Anual": 2054, "Categoria": "Alta Gama"}, {"Producto": "Corporate Premium", "Enero": 59, "Febrero": 236, "Marzo": 240, "Abril": 113, "Mayo": 146, "Junio": 150, "Julio": 107, "Agosto": 53, "Septiembre": 136, "Octubre": 47, "Noviembre": 68, "Diciembre": 289, "Total_Anual": 1644, "Categoria": "Corporativo"}, {"Producto": "Coffee Pro Empresarial", "Enero": 289, "Febrero": 254, "Marzo": 32, "Abril": 158, "Mayo": 36, "Junio": 101, "Julio": 186, "Agosto": 252, "Septiembre": 286, "Octubre": 127, "Noviembre": 268, "Diciembre": 107, "Total_Anual": 2096, "Categoria": "Social"}, {"Producto": "Lunch Ejecutivo Express", "Enero": 137, "Febrero": 47, "Marzo": 32, "Abril": 139, "Mayo": 29, "Junio": 172, "Julio": 240, "Agosto": 270, "Septiembre": 119, "Octubre": 162, "Noviembre": 146, "Diciembre": 168, "Total_Anual": 1661, "Categoria": "Social"}, {"Producto": "Networking Gourmet", "Enero": 31, "Febrero": 138, "Marzo": 265, "Abril": 262, "Mayo": 251, "Junio": 176, "Julio": 147, "Agosto": 130, "Septiembre": 121, "Octubre": 92, "Noviembre": 269, "Diciembre": 156, "Total_Anual": 2038, "Categoria": "Social"}, {"Producto": "Romance Real", "Enero": 66, "Febrero": 130, "Marzo": 47, "Abril": 65, "Mayo": 232, "Junio": 268, "Julio": 46, "Agosto": 218, "Septiembre": 16, "Octubre": 129, "Noviembre": 141, "Diciembre": 179, "Total_Anual": 1537, "Categoria": "Social"}, {"Producto": "Boda Encantada", "Enero": 101, "Febrero": 282, "Marzo": 11, "Abril": 47, "Mayo": 55, "Junio": 253, "Julio": 84, "Agosto": 257, "Septiembre": 152, "Octubre": 165, "Noviembre": 85, "Diciembre": 68, "Total_Anual": 1560, "Categoria": "Social"}, {"Producto": "Love & Lights", "Enero": 272, "Febrero": 167, "Marzo": 145, "Abril": 188, "Mayo": 256, "Junio": 78, "Julio": 215, "Agosto": 158, "Septiembre": 32, "Octubre": 13, "Noviembre": 120, "Diciembre": 281, "Total_Anual": 1925, "Categoria": "Social"}, {"Producto": "Jard\u00edn de Sue\u00f1os", "Enero": 58, "Febrero": 211, "Marzo": 53, "Abril": 34, "Mayo": 288, "Junio": 163, "Julio": 140, "Agosto": 159, "Septiembre": 250, "Octubre": 90, "Noviembre": 66, "Diciembre": 285, "Total_Anual": 1797, "Categoria": "Social"}, {"Producto": "MiniFest Kids", "Enero": 191, "Febrero": 145, "Marzo": 12, "Abril": 36, "Mayo": 259, "Junio": 189, "Julio": 136, "Agosto": 283, "Septiembre": 39, "Octubre": 141, "Noviembre": 70, "Diciembre": 158, "Total_Anual": 1659, "Categoria": "Social"}, {"Producto": "Fiesta M\u00e1gica", "Enero": 290, "Febrero": 16, "Marzo": 66, "Abril": 128, "Mayo": 151, "Junio": 34, "Julio": 115, "Agosto": 259, "Septiembre": 179, "Octubre": 206, "Noviembre": 94, "Diciembre": 169, "Total_Anual": 1707, "Categoria": "Social"}, {"Producto": "Sweet Party", "Enero": 299, "Febrero": 27, "Marzo": 164, "Abril": 87, "Mayo": 166, "Junio": 155, "Julio": 161, "Agosto": 121, "Septiembre": 187, "Octubre": 57, "Noviembre": 154, "Diciembre": 225, "Total_Anual": 1803, "Categoria": "Social"}, {"Producto": "Taquiza Tradicional", "Enero": 112, "Febrero": 146, "Marzo": 133, "Abril": 158, "Mayo": 243, "Junio": 141, "Julio": 108, "Agosto": 78, "Septiembre": 272, "Octubre": 269, "Noviembre": 235, "Diciembre": 105, "Total_Anual": 2000, "Categoria": "Social"}, {"Producto": "BBQ Norte\u00f1o", "Enero": 246, "Febrero": 28, "Marzo": 244, "Abril": 157, "Mayo": 12, "Junio": 169, "Julio": 227, "Agosto": 37, "Septiembre": 196, "Octubre": 298, "Noviembre": 117, "Diciembre": 287, "Total_Anual": 2018, "Categoria": "Social"}, {"Producto": "Antojitos Mexicanos", "Enero": 12, "Febrero": 180, "Marzo": 17, "Abril": 151, "Mayo": 252, "Junio": 52, "Julio": 25, "Agosto": 222, "Septiembre": 227, "Octubre": 42, "Noviembre": 227, "Diciembre": 180, "Total_Anual": 1587, "Categoria": "Social"}, {"Producto": "Sushi Experience", "Enero": 225, "Febrero": 73, "Marzo": 141, "Abril": 254, "Mayo": 202, "Junio": 293, "Julio": 88, "Agosto": 89, "Septiembre": 225, "Octubre": 250, "Noviembre": 69, "Diciembre": 160, "Total_Anual": 2069, "Categoria": "Social"}, {"Producto": "Mediterr\u00e1neo Select", "Enero": 27, "Febrero": 72, "Marzo": 205, "Abril": 225, "Mayo": 91, "Junio": 119, "Julio": 225, "Agosto": 222, "Septiembre": 100, "Octubre": 75, "Noviembre": 81, "Diciembre": 135, "Total_Anual": 1577, "Categoria": "Social"}];
+    const meses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+
+    const categoriaSelect = document.getElementById('categoriaSelect');
+    const productoSelect = document.getElementById('productoSelect');
+    const resumenBox = document.getElementById('resumenBox');
+    const tablaHead = document.querySelector('#tablaDatos thead');
+    const tablaBody = document.querySelector('#tablaDatos tbody');
+
+    let chartProducto = null;
+
+    function initFilters() {
+      const categorias = Array.from(new Set(ventasData.map(r => r.Categoria)));
+      categoriaSelect.innerHTML = '';
+      const optAll = document.createElement('option');
+      optAll.value = 'Todas';
+      optAll.textContent = 'Todas las categorías';
+      categoriaSelect.appendChild(optAll);
+      categorias.forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        categoriaSelect.appendChild(opt);
+      });
+      categoriaSelect.value = 'Todas';
+      updateProductos();
+    }
+
+    function updateProductos() {
+      const catSel = categoriaSelect.value;
+      let filtrados = ventasData;
+      if (catSel !== 'Todas') {
+        filtrados = ventasData.filter(r => r.Categoria === catSel);
+      }
+      const productos = filtrados.map(r => r.Producto);
+      productoSelect.innerHTML = '';
+      productos.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p;
+        opt.textContent = p;
+        productoSelect.appendChild(opt);
+      });
+      if (productos.length > 0) {
+        productoSelect.value = productos[0];
+        updateDashboard();
+      }
+    }
+
+    function updateDashboard() {
+      const prodSel = productoSelect.value;
+      const registro = ventasData.find(r => r.Producto === prodSel);
+      if (!registro) return;
+
+      const valores = meses.map(m => registro[m]);
+
+      // Chart
+      const ctx = document.getElementById('chartProducto').getContext('2d');
+      if (chartProducto) chartProducto.destroy();
+      chartProducto = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: meses,
+          datasets: [{
+            label: 'Ventas',
+            data: valores,
+            borderColor: '#2b6c9c',
+            backgroundColor: 'rgba(43,108,156,0.1)',
+            tension: 0.25,
+            pointRadius: 4,
+            pointBackgroundColor: '#2b6c9c'
+          }]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            x: {
+              ticks: { color: '#2b6c9c' },
+              grid: { color: 'rgba(0,0,0,0)' }
+            },
+            y: {
+              ticks: { color: '#2b6c9c' },
+              grid: { color: 'rgba(43,108,156,0.1)' }
+            }
+          },
+          plugins: {
+            legend: { labels: { color: '#1d3b53' } },
+            tooltip: { backgroundColor: '#2b6c9c', titleColor: '#f4e4c1', bodyColor: '#f4e4c1' }
+          }
+        }
+      });
+
+      // Resumen
+      const total = valores.reduce((a,b) => a + b, 0);
+      const promedio = total / valores.length;
+      const maxVal = Math.max(...valores);
+      const minVal = Math.min(...valores);
+      const mesMax = meses[valores.indexOf(maxVal)];
+      const mesMin = meses[valores.indexOf(minVal)];
+
+      resumenBox.innerHTML = `
+        <p><strong>Producto:</strong> ${registro.Producto} <span class='badge'>${registro.Categoria}</span></p>
+        <p><strong>Total anual:</strong> ${total.toLocaleString('es-ES')}</p>
+        <p><strong>Promedio mensual:</strong> ${promedio.toFixed(1)}</p>
+        <p><strong>Mes mes más alto:</strong> ${mesMax} (${maxVal})</p>
+        <p><strong>Mes mes más bajo:</strong> ${mesMin} (${minVal})</p>
+      `;
+
+      // Tabla (todas las filas, respetando filtro de categoría)
+      renderTabla();
+    }
+
+    function renderTabla() {
+      const catSel = categoriaSelect.value;
+      let filas = ventasData;
+      if (catSel !== 'Todas') {
+        filas = ventasData.filter(r => r.Categoria === catSel);
+      }
+      const columnas = ['Producto','Categoria', ...meses];
+      tablaHead.innerHTML = '<tr>' + columnas.map(c => '<th>' + c + '</th>').join('') + '</tr>';
+      tablaBody.innerHTML = '';
+      filas.forEach(r => {
+        const tds = columnas.map(col => {
+          const val = r[col];
+          return '<td>' + val + '</td>';
+        }).join('');
+        const tr = document.createElement('tr');
+        tr.innerHTML = tds;
+        tablaBody.appendChild(tr);
+      });
+    }
+
+    categoriaSelect.addEventListener('change', () => {
+      updateProductos();
+    });
+
+    productoSelect.addEventListener('change', () => {
+      updateDashboard();
+    });
+
+    window.addEventListener('load', () => {
+      initFilters();
+    });
+  </script>
+</div><section class="extra-visuals"><div class="card summary-card extra-summary">
+<h2>Resumen Global</h2>
+<ul>
+<li>Total anual de ventas: <strong>35814</strong></li>
+<li>Promedio mensual global: <strong>2984.5</strong></li>
+<li>Producto con más ventas: <strong>Coffee Pro Empresarial</strong></li>
+<li>Mes con más ventas: <strong>Junio</strong></li>
+</ul>
+</div><div class="card extra-chart"><div> <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+<script charset="utf-8" crossorigin="anonymous" integrity="sha256-HUEFyfiTnZJxCxur99FjbKYTvKSzwDaD3/x5TqHpFu4=" src="https://cdn.plot.ly/plotly-3.1.1.min.js"></script> <div class="plotly-graph-div" id="381fb996-521e-4cf1-add3-f73d9707cf59" style="height:100%; width:100%;"></div> <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("381fb996-521e-4cf1-add3-f73d9707cf59")) {                    Plotly.newPlot(                        "381fb996-521e-4cf1-add3-f73d9707cf59",                        [{"hovertemplate":"Producto=%{x}\u003cbr\u003eTotal_Anual=%{marker.color}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":{"dtype":"i2","bdata":"awbzBnwGBghsBjAIfQb2BwEGGAaFBwUHewarBgsH0AfiBzMGFQgpBg=="},"coloraxis":"coloraxis","pattern":{"shape":""}},"name":"","orientation":"v","showlegend":false,"textposition":"auto","x":["Elegancia Suprema","Fiesta Dorada","Momentos de Encanto","Celebración Deluxe","Corporate Premium","Coffee Pro Empresarial","Lunch Ejecutivo Express","Networking Gourmet","Romance Real","Boda Encantada","Love & Lights","Jardín de Sueños","MiniFest Kids","Fiesta Mágica","Sweet Party","Taquiza Tradicional","BBQ Norteño","Antojitos Mexicanos","Sushi Experience","Mediterráneo Select"],"xaxis":"x","y":{"dtype":"i2","bdata":"awbzBnwGBghsBjAIfQb2BwEGGAaFBwUHewarBgsH0AfiBzMGFQgpBg=="},"yaxis":"y","type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Producto"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Total_Anual"}},"coloraxis":{"colorbar":{"title":{"text":"Total_Anual"}},"colorscale":[[0.0,"rgb(247,251,255)"],[0.125,"rgb(222,235,247)"],[0.25,"rgb(198,219,239)"],[0.375,"rgb(158,202,225)"],[0.5,"rgb(107,174,214)"],[0.625,"rgb(66,146,198)"],[0.75,"rgb(33,113,181)"],[0.875,"rgb(8,81,156)"],[1.0,"rgb(8,48,107)"]]},"legend":{"tracegroupgap":0},"title":{"text":"Ventas Anuales por Producto"},"barmode":"relative"},                        {"responsive": true}                    )                };            </script> </div></div><div class="card extra-chart"><div> <div class="plotly-graph-div" id="62b08fa6-6780-48b6-84ca-4e1740e291cb" style="height:100%; width:100%;"></div> <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("62b08fa6-6780-48b6-84ca-4e1740e291cb")) {                    Plotly.newPlot(                        "62b08fa6-6780-48b6-84ca-4e1740e291cb",                        [{"hovertemplate":"Mes=%{x}\u003cbr\u003eVentas=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","line":{"color":"#636efa","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines+markers","name":"","orientation":"v","showlegend":false,"x":["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],"xaxis":"x","y":{"dtype":"i2","bdata":"+wroClcI0wpfDCANfQsBDUYMJgxVCxsN"},"yaxis":"y","type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Mes"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Ventas"}},"legend":{"tracegroupgap":0},"title":{"text":"Ventas Totales por Mes"}},                        {"responsive": true}                    )                };            </script> </div></div><div class="card extra-chart"><div> <div class="plotly-graph-div" id="b06aa894-dbc7-497e-9c1c-34e570294bf5" style="height:100%; width:100%;"></div> <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("b06aa894-dbc7-497e-9c1c-34e570294bf5")) {                    Plotly.newPlot(                        "b06aa894-dbc7-497e-9c1c-34e570294bf5",                        [{"hovertemplate":"Producto=%{x}\u003cbr\u003eTotal_Anual=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Coffee Pro Empresarial","marker":{"color":"rgb(8,48,107)","pattern":{"shape":""}},"name":"Coffee Pro Empresarial","orientation":"v","showlegend":true,"textposition":"auto","x":["Coffee Pro Empresarial"],"xaxis":"x","y":{"dtype":"i2","bdata":"MAg="},"yaxis":"y","type":"bar"},{"hovertemplate":"Producto=%{x}\u003cbr\u003eTotal_Anual=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Sushi Experience","marker":{"color":"rgb(8,81,156)","pattern":{"shape":""}},"name":"Sushi Experience","orientation":"v","showlegend":true,"textposition":"auto","x":["Sushi Experience"],"xaxis":"x","y":{"dtype":"i2","bdata":"FQg="},"yaxis":"y","type":"bar"},{"hovertemplate":"Producto=%{x}\u003cbr\u003eTotal_Anual=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Celebración Deluxe","marker":{"color":"rgb(33,113,181)","pattern":{"shape":""}},"name":"Celebración Deluxe","orientation":"v","showlegend":true,"textposition":"auto","x":["Celebración Deluxe"],"xaxis":"x","y":{"dtype":"i2","bdata":"Bgg="},"yaxis":"y","type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Producto"},"categoryorder":"array","categoryarray":["Coffee Pro Empresarial","Sushi Experience","Celebración Deluxe"]},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Total_Anual"}},"legend":{"title":{"text":"Producto"},"tracegroupgap":0},"title":{"text":"Top 3 Productos por Ventas Anuales"},"barmode":"relative"},                        {"responsive": true}                    )                };            </script> </div></div></section></body>
+</html>
